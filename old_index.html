@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <script src="./scripts/jquery.js"></script>
+    <script src="./scripts/turn.js"></script>
+
+    <style>
+        body {
+            background: #e2e2e2;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #magazine {
+            width: 90vw;
+            /* کمی کوچکتر از کل صفحه */
+            height: calc(90vw * 2480 / 3508);
+            /* حفظ نسبت تصویر */
+            max-height: 90vh;
+            direction: ltr;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            /* overflow: hidden; */
+            background: #fff;
+        }
+
+        #magazine .turn-page {
+            background-color: #fff;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="magazine">
+        <div style="background-image:url(images/01_front.jpg);"></div>
+        <div style="background-image:url(images/02_page1.jpg);"></div>
+        <div style="background-image:url(images/03_page3.jpg);"></div>
+        <div style="background-image:url(images/04_page4.jpg);"></div>
+        <div style="background-image:url(images/05_page5.jpg);"></div>
+        <div style="background-image:url(images/06_back.jpg);"></div>
+    </div>
+
+    <script>
+        $(function () {
+            const $mag = $('#magazine');
+
+            $mag.css('direction', 'rtl');
+
+            $mag.turn({
+                display: 'single',
+                acceleration: true,
+                gradients: !$.isTouch,
+                elevation: 50,
+                when: {
+                    turning: function (e, page) {
+                        // از پرش جلوگیری کن
+                        e.preventDefault();
+                    }
+                }
+            });
+
+            // ریسایز هوشمند
+            function resizeMag() {
+                let ratio = 2480 / 3508;
+                let width = $(window).width() * 0.9;
+                let height = width * ratio;
+                if (height > $(window).height() * 0.9) {
+                    height = $(window).height() * 0.9;
+                    width = height / ratio;
+                }
+                $mag.turn('size', width, height);
+            }
+
+            $(window).on('resize', resizeMag);
+            resizeMag();
+
+            // کنترل با کیبورد
+            $(window).bind('keydown', function (e) {
+                if (e.keyCode == 37)
+                    $mag.turn('next'); // ← در حالت RTL: صفحه بعدی
+                else if (e.keyCode == 39)
+                    $mag.turn('previous'); // → صفحه قبلی
+            });
+        });
+    </script>
+
+</body>
+
+</html>

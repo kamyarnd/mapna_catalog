@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتاب سه‌بعدی فارسی با Tailwind</title>
+
+    <!-- Tailwind CDN -->
+    <link href="./src/output.css" rel="stylesheet">
+    <script type="text/javascript" src="./scripts/jquery.js"></script>
+    <script type="text/javascript" src="./scripts/turn.js"></script>
+
+    <style>
+        /* 🔹 انیمیشن فلش "ورق بزنید" */
+        @keyframes arrowMove {
+            0% {
+                transform: rotate(-45deg) translate(0, 0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: rotate(-45deg) translate(4px, 4px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(-45deg) translate(0, 0);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes fadeInOut {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .arrow {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(-45deg);
+            animation: arrowMove 1.5s infinite ease-in-out;
+        }
+
+        .hint {
+            animation: fadeInOut 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-200 flex justify-center items-center h-screen overflow-hidden font-sans">
+
+    <div id="magazine" class="relative w-[90vw] max-h-[90vh] rounded-xl shadow-xl bg-white"
+        style="height:calc(90vw*2480/3508);">
+
+        <!-- ✨ اشاره ظریف "ورق بزنید" -->
+        <div
+            class="hint absolute -top-2 -right-2 flex items-center gap-1.5 text-gray-800 text-sm select-none pointer-events-none">
+            <span>ورق بزنید</span>
+            <div class="arrow"></div>
+        </div>
+
+        <!-- صفحات -->
+        <div style="background-image:url(images/01_front.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+        <div style="background-image:url(images/02_page1.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+        <div style="background-image:url(images/03_page3.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+        <div style="background-image:url(images/04_page4.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+        <div style="background-image:url(images/05_page5.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+        <div style="background-image:url(images/06_back.jpg);"
+            class="turn-page bg-white bg-contain bg-center bg-no-repeat"></div>
+
+    </div>
+
+    <script type="text/javascript">
+        $(window).ready(function () {
+            $('#magazine').turn({
+                display: 'single',
+                acceleration: true,
+                gradients: !$.isTouch,
+                elevation: 50
+            });
+        });
+
+        $(window).bind('keydown', function (e) {
+            if (e.keyCode == 37)
+                $('#magazine').turn('previous');
+            else if (e.keyCode == 39)
+                $('#magazine').turn('next');
+        });
+    </script>
+</body>
+
+</html>

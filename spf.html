@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>کتابچه فارسی</title>
+    <link rel="stylesheet" href="./node_modules/page-flip/dist/css/page-flip.css">
+    <style>
+        body {
+            background: #e2e2e2;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #book {
+            width: 90vw;
+            max-width: 1200px;
+            height: calc(90vw * 2480 / 3508);
+            max-height: 90vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .page {
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="book">
+        <div class="page" data-density="hard" style="background-image:url('images/01_front.jpg');"></div>
+        <div class="page" style="background-image:url('images/02_page1.jpg');"></div>
+        <div class="page" style="background-image:url('images/03_page3.jpg');"></div>
+        <div class="page" style="background-image:url('images/04_page4.jpg');"></div>
+        <div class="page" style="background-image:url('images/05_page5.jpg');"></div>
+        <div class="page" data-density="hard" style="background-image:url('images/06_back.jpg');"></div>
+    </div>
+
+    <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
